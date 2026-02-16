@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { motion } from "framer-motion";
 import { ArrowRight, UtensilsCrossed, MapPin } from "lucide-react";
@@ -17,7 +17,7 @@ export const Hero = () => {
                     className="w-full h-full object-cover"
                     poster="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=1920&q=80"
                 >
-                    <source src="/hero-video.mp4" type="video/mp4" />
+                    <source src="https://cdn.pixabay.com/video/2022/11/09/138866-770943093_large.mp4" type="video/mp4" />
                 </video>
             </div>
 
@@ -28,7 +28,7 @@ export const Hero = () => {
                     transition={{ duration: 0.6 }}
                 >
                     <span className="inline-block py-1 px-3 rounded-full bg-yellow-400/90 text-black font-semibold text-sm mb-6 shadow-glow">
-                        ★ Authentic Halal Kitchen
+                        â˜… Authentic Halal Kitchen
                     </span>
                 </motion.div>
 
@@ -74,3 +74,4 @@ export const Hero = () => {
         </section>
     );
 };
+

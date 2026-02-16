@@ -13,17 +13,17 @@ export const MenuPreview = () => {
         <section id="menu" className="py-20 bg-transparent">
             <div className="container mx-auto px-4">
                 <div className="text-center mb-12">
-                    <span className="text-primary font-semibold uppercase tracking-widest text-sm">Explore Our Menu</span>
-                    <h2 className="text-4xl font-bold font-heading mt-2 text-black">Delicious <span className="text-primary text-gradient">Options</span></h2>
+                    <span className="text-primary font-semibold uppercase tracking-widest text-xs sm:text-sm">Explore Our Menu</span>
+                    <h2 className="text-3xl sm:text-4xl font-bold font-heading mt-2 text-black">Delicious <span className="text-primary text-gradient">Options</span></h2>
                 </div>
 
-                <div className="flex flex-wrap justify-center gap-4 mb-12">
+                <div className="flex flex-wrap justify-center gap-2 sm:gap-4 mb-12 px-2">
                     {categories.map((category) => (
                         <button
                             key={category}
                             onClick={() => setActiveTab(category)}
                             className={cn(
-                                "px-6 py-2 rounded-full text-lg font-medium transition-all duration-300",
+                                "px-4 sm:px-6 py-2 rounded-full text-sm sm:text-lg font-medium transition-all duration-300",
                                 activeTab === category
                                     ? "bg-primary text-black shadow-lg scale-105"
                                     : "bg-white text-gray-600 hover:bg-gray-100 hover:text-black border border-gray-200"
@@ -45,19 +45,19 @@ export const MenuPreview = () => {
                             className="grid md:grid-cols-2 gap-6"
                         >
                             {menuItems[activeTab as keyof typeof menuItems].map((item, idx) => (
-                                <div key={idx} className="flex gap-4 border-b border-gray-200 pb-4 hover:bg-white/50 p-4 rounded-xl transition-colors">
+                                <div key={idx} className="flex gap-3 sm:gap-4 border-b border-gray-200 pb-4 hover:bg-white/50 p-3 sm:p-4 rounded-xl transition-colors">
                                     <img
                                         src={item.image}
                                         alt={item.name}
-                                        className="w-20 h-20 rounded-lg object-cover shadow-sm"
+                                        className="w-16 h-16 sm:w-20 sm:h-20 rounded-lg object-cover shadow-sm flex-shrink-0"
                                     />
-                                    <div className="flex-1">
-                                        <div className="flex justify-between items-start">
-                                            <div>
-                                                <h4 className="text-xl font-bold font-heading text-gray-900">{item.name}</h4>
-                                                <p className="text-gray-600 text-sm mt-1">{item.desc}</p>
+                                    <div className="flex-1 min-w-0">
+                                        <div className="flex justify-between items-start gap-2">
+                                            <div className="flex-1 min-w-0">
+                                                <h4 className="text-base sm:text-xl font-bold font-heading text-gray-900 truncate">{item.name}</h4>
+                                                <p className="text-gray-600 text-xs sm:text-sm mt-1 line-clamp-2">{item.desc}</p>
                                             </div>
-                                            <span className="text-lg font-bold text-primary ml-4">{item.price}</span>
+                                            <span className="text-base sm:text-lg font-bold text-primary whitespace-nowrap">{item.price}</span>
                                         </div>
                                     </div>
                                 </div>

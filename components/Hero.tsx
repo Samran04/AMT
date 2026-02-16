@@ -10,8 +10,7 @@ export const Hero = () => {
             <div className="absolute inset-0 z-0">
                 <div className="absolute inset-0 bg-black/50 z-10" />
                 <iframe
-                    className="absolute top-1/2 left-1/2 w-[100vw] h-[100vh] -translate-x-1/2 -translate-y-1/2 pointer-events-none"
-                    style={{ minWidth: '100vw', minHeight: '100vh' }}
+                    className="absolute top-1/2 left-1/2 w-[177.77vh] h-[56.25vw] min-w-[100vw] min-h-[100vh] -translate-x-1/2 -translate-y-1/2 pointer-events-none"
                     src="https://www.youtube.com/embed/xPPLbEFbCAo?autoplay=1&mute=1&loop=1&playlist=xPPLbEFbCAo&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1"
                     title="Hero Background Video"
                     frameBorder="0"
@@ -34,7 +33,7 @@ export const Hero = () => {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6, delay: 0.2 }}
-                    className="text-5xl md:text-7xl font-bold font-heading text-white leading-tight mb-6 drop-shadow-lg"
+                    className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold font-heading text-white leading-tight mb-6 drop-shadow-lg px-4"
                 >
                     Halal Comfort Food <br />
                     <span className="text-primary italic">Indo-Mediterranean Bowls</span>
@@ -44,7 +43,7 @@ export const Hero = () => {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6, delay: 0.4 }}
-                    className="text-lg md:text-xl text-gray-100 max-w-2xl mb-10 leading-relaxed drop-shadow-md"
+                    className="text-base sm:text-lg md:text-xl text-gray-100 max-w-2xl mb-10 leading-relaxed drop-shadow-md px-4"
                 >
                     Experience the fusion of bold spices and fresh ingredients.
                     From sizzling grills to hearty bowls, we bring you the taste of home.

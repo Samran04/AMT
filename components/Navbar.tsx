@@ -66,7 +66,7 @@ export const Navbar = () => {
             <div className="container mx-auto px-4 md:px-8 flex items-center justify-between">
                 {/* Logo */}
                 <Link href="/" className="flex items-center gap-2">
-                    <div className="relative w-80 h-20">
+                    <div className="relative w-48 h-12 sm:w-64 sm:h-16 md:w-80 md:h-20">
                         <img
                             src={isOverHero ? "/logo-1.svg" : "/logo.svg"}
                             alt="Asif's Melting Pot"
@@ -109,7 +109,7 @@ export const Navbar = () => {
 
             {/* Mobile Menu Overlay */}
             {isMobileMenuOpen && (
-                <div className="absolute top-full left-0 right-0 bg-surface border-t border-white/10 shadow-lg p-4 md:hidden flex flex-col space-y-4">
+                <div className="absolute top-full left-0 right-0 bg-white/95 backdrop-blur-md border-t border-gray-200 shadow-lg p-6 md:hidden flex flex-col space-y-4">
                     {navLinks.map((link) => (
                         <Link
                             key={link.name}

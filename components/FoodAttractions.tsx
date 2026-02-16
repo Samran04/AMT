@@ -10,15 +10,15 @@ export const FoodAttractions = () => {
         <section className="py-20 px-4 bg-transparent">
             <div className="container mx-auto">
                 <div className="text-center mb-16">
-                    <h2 className="text-4xl md:text-5xl font-bold font-heading mb-4 text-black">
+                    <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold font-heading mb-4 text-black">
                         Our Signature <span className="text-primary text-gradient">Dishes</span>
                     </h2>
-                    <p className="text-gray-600 max-w-2xl mx-auto">
+                    <p className="text-gray-600 max-w-2xl mx-auto text-sm sm:text-base px-4">
                         Discover the flavors that define us. Fresh ingredients, authentic spices, and made with love.
                     </p>
                 </div>
 
-                <div className="flex flex-wrap justify-center gap-8">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                     {signatureItems.map((item, index) => (
                         <motion.div
                             key={item.id}
@@ -26,7 +26,7 @@ export const FoodAttractions = () => {
                             whileInView={{ opacity: 1, y: 0 }}
                             transition={{ delay: index * 0.1, duration: 0.5 }}
                             viewport={{ once: true }}
-                            className="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-200 hover:border-primary/50 w-full md:w-[calc(50%-2rem)] lg:w-[calc(25%-2rem)] max-w-sm"
+                            className="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-200 hover:border-primary/50"
                         >
                             <div className="relative h-64 overflow-hidden">
                                 <div

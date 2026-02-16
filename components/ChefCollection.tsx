@@ -12,13 +12,13 @@ export const ChefCollection = () => {
 
             <div className="container mx-auto px-4 relative z-10">
                 <div className="text-center mb-12">
-                    <span className="text-primary font-bold tracking-wider uppercase text-sm">Exclusive Collection</span>
-                    <h2 className="text-4xl md:text-5xl font-bold font-heading mt-2">
-                        Chef’s <span className="text-primary">Curated</span> Menu
+                    <span className="text-primary font-bold tracking-wider uppercase text-xs sm:text-sm">Exclusive Collection</span>
+                    <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold font-heading mt-2">
+                        Chef's <span className="text-primary">Curated</span> Menu
                     </h2>
                 </div>
 
-                <div className="flex overflow-x-auto pb-8 gap-6 snap-x hide-scrollbar">
+                <div className="flex overflow-x-auto pb-8 gap-4 sm:gap-6 snap-x hide-scrollbar -mx-4 px-4">
                     {chefSpecials.map((item, index) => (
                         <motion.div
                             key={item.id}
@@ -26,7 +26,7 @@ export const ChefCollection = () => {
                             whileInView={{ opacity: 1, x: 0 }}
                             transition={{ delay: index * 0.1, duration: 0.5 }}
                             viewport={{ once: true }}
-                            className="min-w-[280px] md:min-w-[350px] snap-start relative group cursor-pointer"
+                            className="min-w-[260px] sm:min-w-[280px] md:min-w-[350px] snap-start relative group cursor-pointer flex-shrink-0"
                         >
                             <div className="h-[400px] rounded-3xl overflow-hidden relative shadow-md">
                                 <div

@@ -11,11 +11,11 @@ export const Footer = () => {
     return (
         <footer className="bg-black text-white pt-20 pb-10">
             <div className="container mx-auto px-4">
-                <div className="grid md:grid-cols-4 gap-12 mb-16">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-12 mb-16">
 
                     {/* Brand */}
                     <div>
-                        <Link href="/" className="block mb-6 w-48 h-24 relative">
+                        <Link href="/" className="block mb-6 w-40 h-20 sm:w-48 sm:h-24 relative">
                             <img src="/logo-1.svg" alt="Asif's Melting Pot" className="w-full h-full object-contain object-left" />
                         </Link>
                         <p className="text-gray-300 mb-6">
@@ -63,8 +63,8 @@ export const Footer = () => {
                         <h4 className="text-xl font-bold font-heading mb-6">Contact Us</h4>
                         <ul className="space-y-4 text-gray-300">
                             <li className="flex items-start gap-3">
-                                <MapPin className="text-primary mt-1" size={20} />
-                                <span>123 Foodie Lane, <br />Flavor Town, FT 90210</span>
+                                <MapPin className="text-primary mt-1 flex-shrink-0" size={20} />
+                                <span className="text-sm sm:text-base">123 Foodie Lane, <br />Flavor Town, FT 90210</span>
                             </li>
                             <li className="flex items-center gap-3">
                                 <Phone className="text-primary" size={20} />
@@ -81,9 +81,9 @@ export const Footer = () => {
                     <div>
                         <h4 className="text-xl font-bold font-heading mb-6">Opening Hours</h4>
                         <ul className="space-y-4 text-gray-300">
-                            <li className="flex justify-between">
+                            <li className="flex justify-between text-sm sm:text-base">
                                 <span>Mon - Thu</span>
-                                <span>11:00 AM - 10:00 PM</span>
+                                <span className="ml-2">11:00 AM - 10:00 PM</span>
                             </li>
                             <li className="flex justify-between text-white font-bold">
                                 <span>Fri - Sat</span>

@@ -6,19 +6,17 @@ import { ArrowRight, UtensilsCrossed, MapPin } from "lucide-react";
 export const Hero = () => {
     return (
         <section id="hero" className="relative h-screen w-full overflow-hidden flex items-center justify-center text-center">
-            {/* Background Video */}
+            {/* Background YouTube Video */}
             <div className="absolute inset-0 z-0">
                 <div className="absolute inset-0 bg-black/50 z-10" />
-                <video
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    className="w-full h-full object-cover"
-                    poster="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=1920&q=80"
-                >
-                    <source src="https://cdn.pixabay.com/video/2022/11/09/138866-770943093_large.mp4" type="video/mp4" />
-                </video>
+                <iframe
+                    className="absolute top-1/2 left-1/2 w-[100vw] h-[100vh] -translate-x-1/2 -translate-y-1/2 pointer-events-none"
+                    style={{ minWidth: '100vw', minHeight: '100vh' }}
+                    src="https://www.youtube.com/embed/xPPLbEFbCAo?autoplay=1&mute=1&loop=1&playlist=xPPLbEFbCAo&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1"
+                    title="Hero Background Video"
+                    frameBorder="0"
+                    allow="autoplay; encrypted-media"
+                />
             </div>
 
             <div className="relative z-20 px-4 max-w-5xl mx-auto flex flex-col items-center">
@@ -28,7 +26,7 @@ export const Hero = () => {
                     transition={{ duration: 0.6 }}
                 >
                     <span className="inline-block py-1 px-3 rounded-full bg-yellow-400/90 text-black font-semibold text-sm mb-6 shadow-glow">
-                        â˜… Authentic Halal Kitchen
+                        ★ Authentic Halal Kitchen
                     </span>
                 </motion.div>
 
@@ -74,4 +72,3 @@ export const Hero = () => {
         </section>
     );
 };
-

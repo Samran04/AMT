@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { Menu, X, ShoppingBag } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -13,6 +13,8 @@ function classNames(...classes: (string | undefined | null | false)[]) {
 export const Navbar = () => {
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+    const [isOverHero, setIsOverHero] = useState(false);
+    const navRef = useRef<HTMLElement | null>(null);
 
     useEffect(() => {
         const handleScroll = () => {
@@ -20,6 +22,27 @@ export const Navbar = () => {
         };
         window.addEventListener("scroll", handleScroll);
         return () => window.removeEventListener("scroll", handleScroll);
+    }, []);
+
+    useEffect(() => {
+        const hero = document.getElementById("hero");
+        const handleOverlap = () => {
+            if (!hero || !navRef.current) return;
+            const heroRect = hero.getBoundingClientRect();
+            const navHeight = navRef.current.offsetHeight;
+            // If the hero's bottom is greater than the nav height, nav overlaps hero
+            setIsOverHero(heroRect.bottom > navHeight);
+        };
+
+        window.addEventListener("scroll", handleOverlap);
+        window.addEventListener("resize", handleOverlap);
+        // run once to set initial state
+        handleOverlap();
+
+        return () => {
+            window.removeEventListener("scroll", handleOverlap);
+            window.removeEventListener("resize", handleOverlap);
+        };
     }, []);
 
     const navLinks = [
@@ -32,6 +55,7 @@ export const Navbar = () => {
 
     return (
         <nav
+            ref={navRef}
             className={classNames(
                 "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
                 isScrolled
@@ -41,8 +65,14 @@ export const Navbar = () => {
         >
             <div className="container mx-auto px-4 md:px-8 flex items-center justify-between">
                 {/* Logo */}
-                <Link href="/" className="text-2xl font-bold font-heading text-primary">
-                    Halal Bowl House
+                <Link href="/" className="flex items-center gap-2">
+                    <div className="relative w-80 h-20">
+                        <img
+                            src={isOverHero ? "/logo-1.svg" : "/logo.svg"}
+                            alt="Asif's Melting Pot"
+                            className="w-full h-full object-contain object-left"
+                        />
+                    </div>
                 </Link>
 
                 {/* Desktop Nav */}
@@ -52,13 +82,16 @@ export const Navbar = () => {
                             key={link.name}
                             href={link.href}
                             className={classNames(
-                                "text-sm font-medium transition-colors hover:text-primary",
-                                isScrolled ? "text-gray-200" : "text-white/90 hover:text-white"
+                                "text-sm font-medium transition-colors",
+                                isOverHero ? "text-white/90 hover:text-white" : "text-black hover:text-black"
                             )}
                         >
                             {link.name}
                         </Link>
                     ))}
+                    <a href="/menu.pdf" download className="text-sm font-medium text-yellow-400 hover:text-yellow-300 transition-colors">
+                        Download Menu
+                    </a>
                     <button className="bg-primary text-black px-6 py-2 rounded-full font-semibold hover:bg-white hover:text-black transition-transform hover:scale-105 shadow-[0_0_15px_rgba(250,204,21,0.5)] flex items-center gap-2">
                         <ShoppingBag size={18} />
                         Order Now
@@ -81,7 +114,10 @@ export const Navbar = () => {
                         <Link
                             key={link.name}
                             href={link.href}
-                            className="text-gray-200 font-medium hover:text-primary block py-2"
+                            className={classNames(
+                                "font-medium block py-2",
+                                isOverHero ? "text-white/90 hover:text-white" : "text-black hover:text-black"
+                            )}
                             onClick={() => setIsMobileMenuOpen(false)}
                         >
                             {link.name}

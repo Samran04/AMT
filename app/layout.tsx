@@ -16,7 +16,7 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "Halal Bowl House - Modern Halal Comfort Food",
+  title: "Asif's Melting Pot - Modern Halal Comfort Food",
   description: "Authentic Halal comfort food, served fresh. Order online or visit us today.",
 };
 

@@ -3,48 +3,21 @@
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 
-const posts = [
-    {
-        id: 1,
-        title: "The Art of Spicing: Our Secret Blend",
-        excerpt: "Discover the history behind the spices that make our bowls unforgettable.",
-        date: "Feb 10, 2026",
-        image: "https://images.unsplash.com/photo-1596567181373-c5aa70c99df1?q=80&w=800&auto=format&fit=crop",
-    },
-    {
-        id: 2,
-        title: "Why Halal Matters: Quality & Ethics",
-        excerpt: "Understanding the importance of Zabiha Halal sourcing for better taste and health.",
-        date: "Feb 05, 2026",
-        image: "https://images.unsplash.com/photo-1606787366850-de6330128bfc?q=80&w=800&auto=format&fit=crop",
-    },
-    {
-        id: 3,
-        title: "Top 5 Pairings for Your Rice Bowl",
-        excerpt: "From drinks to sides, here are the best ways to complete your meal.",
-        date: "Jan 28, 2026",
-        image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=800&auto=format&fit=crop",
-    },
-];
+import { blogPosts } from "@/lib/data";
 
 export const BlogPreview = () => {
     return (
         <section className="py-20 bg-transparent">
             <div className="container mx-auto px-4">
-                <div className="flex flex-col md:flex-row justify-between items-end mb-12">
-                    <div>
-                        <span className="text-primary font-bold tracking-wider uppercase text-sm">Our Blog</span>
-                        <h2 className="text-4xl font-bold font-heading mt-2 text-black">
-                            Stories from the <span className="text-primary text-gradient">Kitchen</span>
-                        </h2>
-                    </div>
-                    <button className="hidden md:flex items-center gap-2 text-black font-bold hover:text-primary transition-colors group">
-                        Read More Blogs <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
-                    </button>
+                <div className="text-center mb-12">
+                    <span className="text-primary font-bold tracking-wider uppercase text-sm">Our Blog</span>
+                    <h2 className="text-4xl font-bold font-heading mt-2 text-black">
+                        Stories from the <span className="text-primary text-gradient">Kitchen</span>
+                    </h2>
                 </div>
 
                 <div className="grid md:grid-cols-3 gap-8">
-                    {posts.map((post, idx) => (
+                    {blogPosts.map((post, idx) => (
                         <motion.div
                             key={post.id}
                             initial={{ opacity: 0, y: 20 }}
@@ -69,8 +42,8 @@ export const BlogPreview = () => {
                     ))}
                 </div>
 
-                <button className="md:hidden mt-8 w-full py-3 border border-gray-300 text-black rounded-xl font-bold hover:bg-gray-50">
-                    Read More Blogs
+                <button className="mx-auto mt-8 w-full md:w-auto px-8 py-3 border border-gray-300 text-black rounded-xl font-bold hover:bg-gray-50 flex items-center justify-center gap-2">
+                    Read More Blogs <ArrowRight size={20} />
                 </button>
             </div>
         </section>

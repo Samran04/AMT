@@ -3,32 +3,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 
-const chefSpecials = [
-    {
-        id: 1,
-        name: "Chef's Lamb Shank",
-        image: "https://images.unsplash.com/photo-1544025162-d7669d620cb2?q=80&w=1000&auto=format&fit=crop",
-        desc: "Braised for 12 hours."
-    },
-    {
-        id: 2,
-        name: "Saffron Seafood Paella",
-        image: "https://images.unsplash.com/photo-1534080564583-6be75777b70a?q=80&w=1000&auto=format&fit=crop",
-        desc: "Fresh ocean catch."
-    },
-    {
-        id: 3,
-        name: "Truffle Mushroom Risotto",
-        image: "https://images.unsplash.com/photo-1476124369491-e7addf5db371?q=80&w=1000&auto=format&fit=crop",
-        desc: "Rich & creamy."
-    },
-    {
-        id: 4,
-        name: "Grilled Octopus",
-        image: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?q=80&w=1000&auto=format&fit=crop",
-        desc: "Charred lemon sauce."
-    },
-];
+import { chefSpecials } from "@/lib/data";
 
 export const ChefCollection = () => {
     return (
@@ -36,16 +11,11 @@ export const ChefCollection = () => {
             <div className="absolute top-0 right-0 w-64 h-64 bg-primary/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
 
             <div className="container mx-auto px-4 relative z-10">
-                <div className="flex flex-col md:flex-row justify-between items-end mb-12">
-                    <div>
-                        <span className="text-primary font-bold tracking-wider uppercase text-sm">Exclusive Collection</span>
-                        <h2 className="text-4xl md:text-5xl font-bold font-heading mt-2">
-                            Chef’s <span className="text-primary">Curated</span> Menu
-                        </h2>
-                    </div>
-                    <button className="hidden md:flex items-center gap-2 text-primary hover:text-black transition-colors group">
-                        View Full Menu <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
-                    </button>
+                <div className="text-center mb-12">
+                    <span className="text-primary font-bold tracking-wider uppercase text-sm">Exclusive Collection</span>
+                    <h2 className="text-4xl md:text-5xl font-bold font-heading mt-2">
+                        Chef’s <span className="text-primary">Curated</span> Menu
+                    </h2>
                 </div>
 
                 <div className="flex overflow-x-auto pb-8 gap-6 snap-x hide-scrollbar">
@@ -79,7 +49,7 @@ export const ChefCollection = () => {
                     ))}
                 </div>
 
-                <button className="md:hidden mt-6 flex items-center gap-2 text-primary text-sm font-bold">
+                <button className="mx-auto mt-6 flex items-center gap-2 text-primary text-sm font-bold hover:text-black transition-colors">
                     View Full Menu <ArrowRight size={16} />
                 </button>
             </div>

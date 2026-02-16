@@ -4,30 +4,10 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 
-const categories = ["Bowls", "Wraps", "Grills", "Drinks"];
-
-const menuItems = {
-    Bowls: [
-        { name: "Mediterranean Chicken Bowl", price: "$14.99", desc: "Grilled chicken, quinoa, veggies, tzatziki." },
-        { name: "Falafel Humm-Bowl", price: "$12.99", desc: "Crispy falafel, hummus, tabouleh, olives." },
-        { name: "Spicy Beef Keema Bowl", price: "$15.50", desc: "Minced beef, basmati rice, fried egg, chili." },
-    ],
-    Wraps: [
-        { name: "Chicken Shawarma Wrap", price: "$11.50", desc: "Garlic sauce, pickles, fries inside." },
-        { name: "Lamb Kofta Wrap", price: "$12.99", desc: "Spiced lamb, onions, parsley, tahini." },
-    ],
-    Grills: [
-        { name: "Mix Grill Platter", price: "$24.99", desc: "Chicken, lamb, beef skewers with sides." },
-        { name: "Peri-Peri Chicken", price: "$18.50", desc: "Half chicken, spicy marinade, coleslaw." },
-    ],
-    Drinks: [
-        { name: "Mango Lassi", price: "$5.50", desc: "Yogurt, mango pulp, cardamom." },
-        { name: "Mint Lemonade", price: "$4.50", desc: "Fresh lemon, mint leaves, crushed ice." },
-    ],
-};
+import { menuCategories as categories, menuItems } from "@/lib/data";
 
 export const MenuPreview = () => {
-    const [activeTab, setActiveTab] = useState("Bowls");
+    const [activeTab, setActiveTab] = useState("Chicken");
 
     return (
         <section id="menu" className="py-20 bg-transparent">
@@ -65,12 +45,21 @@ export const MenuPreview = () => {
                             className="grid md:grid-cols-2 gap-6"
                         >
                             {menuItems[activeTab as keyof typeof menuItems].map((item, idx) => (
-                                <div key={idx} className="flex justify-between items-start border-b border-gray-200 pb-4 hover:bg-white/50 p-4 rounded-xl transition-colors">
-                                    <div>
-                                        <h4 className="text-xl font-bold font-heading text-gray-900">{item.name}</h4>
-                                        <p className="text-gray-600 text-sm mt-1">{item.desc}</p>
+                                <div key={idx} className="flex gap-4 border-b border-gray-200 pb-4 hover:bg-white/50 p-4 rounded-xl transition-colors">
+                                    <img
+                                        src={item.image}
+                                        alt={item.name}
+                                        className="w-20 h-20 rounded-lg object-cover shadow-sm"
+                                    />
+                                    <div className="flex-1">
+                                        <div className="flex justify-between items-start">
+                                            <div>
+                                                <h4 className="text-xl font-bold font-heading text-gray-900">{item.name}</h4>
+                                                <p className="text-gray-600 text-sm mt-1">{item.desc}</p>
+                                            </div>
+                                            <span className="text-lg font-bold text-primary ml-4">{item.price}</span>
+                                        </div>
                                     </div>
-                                    <span className="text-lg font-bold text-primary">{item.price}</span>
                                 </div>
                             ))}
                         </motion.div>

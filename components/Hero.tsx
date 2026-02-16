@@ -5,23 +5,20 @@ import { ArrowRight, UtensilsCrossed, MapPin } from "lucide-react";
 
 export const Hero = () => {
     return (
-        <section className="relative h-screen w-full overflow-hidden flex items-center justify-center text-center">
-            {/* Background Video/Image Placeholder */}
+        <section id="hero" className="relative h-screen w-full overflow-hidden flex items-center justify-center text-center">
+            {/* Background Video */}
             <div className="absolute inset-0 z-0">
-                <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/40 to-black/30 z-10" />
-                {/* Placeholder for video - using a warm food-like gradient or image for now */}
-                <div
-                    className="w-full h-full bg-cover bg-center"
-                    style={{
-                        backgroundImage: "url('https://images.unsplash.com/photo-1543353071-10c8ba85a904?q=80&w=1920&auto=format&fit=crop')",
-                        backgroundPosition: "center"
-                    }}
-                />
-                {/* If video is available:
-        <video autoPlay loop muted playsInline className="w-full h-full object-cover">
-          <source src="/hero-video.mp4" type="video/mp4" />
-        </video>
-        */}
+                <div className="absolute inset-0 bg-black/50 z-10" />
+                <video
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    className="w-full h-full object-cover"
+                    poster="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=1920&q=80"
+                >
+                    <source src="/hero-video.mp4" type="video/mp4" />
+                </video>
             </div>
 
             <div className="relative z-20 px-4 max-w-5xl mx-auto flex flex-col items-center">

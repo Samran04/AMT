@@ -15,12 +15,24 @@ export const Footer = () => {
 
                     {/* Brand */}
                     <div>
-                        <Link href="/" className="text-3xl font-bold font-heading text-primary mb-6 block">
-                            Halal Bowl House
+                        <Link href="/" className="block mb-6 w-48 h-24 relative">
+                            <img src="/logo-1.svg" alt="Asif's Melting Pot" className="w-full h-full object-contain object-left" />
                         </Link>
                         <p className="text-gray-300 mb-6">
                             Authentic Halal comfort food, bringing the flavors of the Mediterranean and India to your bowl.
                         </p>
+                        {/* Halal Certification Badge */}
+                        <div className="flex items-center gap-3 bg-green-900/30 border border-green-500/30 rounded-lg p-3 mb-6">
+                            <div className="bg-green-500 rounded-full p-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <p className="text-green-400 font-bold text-sm">100% Halal Certified</p>
+                                <p className="text-gray-400 text-xs">Zabiha Halal Meat</p>
+                            </div>
+                        </div>
                         <div className="flex gap-4">
                             <a href="#" className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary hover:text-black transition-colors">
                                 <Instagram size={20} />
@@ -60,7 +72,7 @@ export const Footer = () => {
                             </li>
                             <li className="flex items-center gap-3">
                                 <Mail className="text-primary" size={20} />
-                                <span>hello@halalbowlhouse.com</span>
+                                <span>hello@asifsmeetingpoint.com</span>
                             </li>
                         </ul>
                     </div>
@@ -87,7 +99,7 @@ export const Footer = () => {
 
                 <div className="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
                     <p className="text-gray-500 text-sm">
-                        © {new Date().getFullYear()} Halal Bowl House. All rights reserved.
+                        © {new Date().getFullYear()} Asif&apos;s Melting Pot. All rights reserved.
                     </p>
 
                     <button

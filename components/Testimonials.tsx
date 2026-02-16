@@ -1,41 +1,9 @@
 "use client";
 
-import { useRef, useEffect } from "react";
-import { motion, useAnimation } from "framer-motion";
+import { motion } from "framer-motion";
 import { Star } from "lucide-react";
 
-const testimonials = [
-    {
-        id: 1,
-        name: "Sarah Jenkins",
-        text: "The best Halal food I've had in the city! The chicken bowl is basically a hug in a bowl.",
-        rating: 5,
-    },
-    {
-        id: 2,
-        name: "Ahmed Khan",
-        text: "Finally, a place that serves authentic flavors. The lamb wraps are incredible.",
-        rating: 5,
-    },
-    {
-        id: 3,
-        name: "Emily Chen",
-        text: "Great vibe, amazing food, and super friendly staff. Highly recommend for lunch!",
-        rating: 5,
-    },
-    {
-        id: 4,
-        name: "Michael Ross",
-        text: "The portions are huge for the price. Quality is top-notch every single time.",
-        rating: 5,
-    },
-    {
-        id: 5,
-        name: "Layla Hassan",
-        text: "Love the atmosphere. It's clean, modern, and the food presentation is beautiful.",
-        rating: 5,
-    },
-];
+import { testimonials } from "@/lib/data";
 
 export const Testimonials = () => {
 
@@ -71,11 +39,13 @@ export const Testimonials = () => {
                                         <Star key={i} size={16} fill="currentColor" />
                                     ))}
                                 </div>
-                                <p className="text-gray-600 italic mb-6">"{item.text}"</p>
+                                <p className="text-gray-600 italic mb-6">&quot;{item.text}&quot;</p>
                                 <div className="flex items-center gap-3">
-                                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-orange-500 flex items-center justify-center font-bold text-black">
-                                        {item.name.charAt(0)}
-                                    </div>
+                                    <img
+                                        src={item.avatar}
+                                        alt={item.name}
+                                        className="w-12 h-12 rounded-full object-cover border-2 border-primary/20"
+                                    />
                                     <span className="font-bold text-gray-900">{item.name}</span>
                                 </div>
                             </div>

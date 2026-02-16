@@ -3,40 +3,7 @@
 import { motion } from "framer-motion";
 import { Plus } from "lucide-react";
 
-const signatureItems = [
-    {
-        id: 1,
-        name: "Mediterranean Chicken Bowl",
-        price: "$14.99",
-        image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=1000&auto=format&fit=crop",
-        description: "Grilled chicken, quinoa, hummus, tzatziki, and fresh veggies.",
-        isBestSeller: true,
-    },
-    {
-        id: 2,
-        name: "Spicy Lamb Wrap",
-        price: "$12.99",
-        image: "https://images.unsplash.com/photo-1619860860774-1e7e17c0cb09?q=80&w=1000&auto=format&fit=crop",
-        description: "Slow-cooked lamb, harissa mayo, pickled onions in soft pita.",
-        isBestSeller: true,
-    },
-    {
-        id: 3,
-        name: "Indo-Spice Rice Platter",
-        price: "$16.50",
-        image: "https://images.unsplash.com/photo-1603133872878-684f508d5162?q=80&w=1000&auto=format&fit=crop",
-        description: "Basmati rice, tandoori skewers, mint chutney, and salad.",
-        isBestSeller: true,
-    },
-    {
-        id: 4,
-        name: "Falafel & Hummus Box",
-        price: "$11.99",
-        image: "https://images.unsplash.com/photo-1593001874117-c99c800e3eb7?q=80&w=1000&auto=format&fit=crop",
-        description: "Crispy falafel, creamy hummus, tabouleh, and pita bread.",
-        isBestSeller: false,
-    },
-];
+import { signatureItems } from "@/lib/data";
 
 export const FoodAttractions = () => {
     return (
@@ -51,7 +18,7 @@ export const FoodAttractions = () => {
                     </p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div className="flex flex-wrap justify-center gap-8">
                     {signatureItems.map((item, index) => (
                         <motion.div
                             key={item.id}
@@ -59,7 +26,7 @@ export const FoodAttractions = () => {
                             whileInView={{ opacity: 1, y: 0 }}
                             transition={{ delay: index * 0.1, duration: 0.5 }}
                             viewport={{ once: true }}
-                            className="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-200 hover:border-primary/50"
+                            className="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-200 hover:border-primary/50 w-full md:w-[calc(50%-2rem)] lg:w-[calc(25%-2rem)] max-w-sm"
                         >
                             <div className="relative h-64 overflow-hidden">
                                 <div

@@ -3,20 +3,13 @@
 import { motion } from "framer-motion";
 import { Instagram } from "lucide-react";
 
-const images = [
-    "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=600&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?q=80&w=600&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=600&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?q=80&w=600&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1565958011703-44f9829ba187?q=80&w=600&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1482049016688-2d3e1b311543?q=80&w=600&auto=format&fit=crop",
-];
+import { galleryImages } from "@/lib/data";
 
 export const Gallery = () => {
     return (
         <section className="py-20 bg-transparent">
             <div className="container mx-auto px-4 text-center mb-12">
-                <h2 className="text-4xl font-bold font-heading mb-4 text-black">Follow Us <span className="text-primary">@HalalBowlHouse</span></h2>
+                <h2 className="text-4xl font-bold font-heading mb-4 text-black">Follow Us <span className="text-primary">@AsifsMeltingPot</span></h2>
                 <p className="text-gray-600 mb-8">Share your moments with us! Tag us to be featured.</p>
                 <button className="inline-flex items-center gap-2 px-6 py-2 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-full font-bold shadow-lg hover:shadow-xl transition-transform hover:-translate-y-1">
                     <Instagram size={20} />
@@ -25,7 +18,7 @@ export const Gallery = () => {
             </div>
 
             <div className="columns-2 md:columns-3 lg:columns-4 gap-4 space-y-4 px-4">
-                {images.map((src, index) => (
+                {galleryImages.map((src, index) => (
                     <motion.div
                         key={index}
                         initial={{ opacity: 0, y: 20 }}

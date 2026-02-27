@@ -11,7 +11,7 @@ export const AboutUs = () => {
 
                     {/* Image Side */}
                     <div className="w-full lg:w-1/2 relative">
-                        <div className="relative rounded-3xl overflow-hidden shadow-2xl h-[500px]">
+                        <div className="relative rounded-3xl overflow-hidden shadow-2xl h-[300px] sm:h-[400px] lg:h-[500px]">
                             <div
                                 className="w-full h-full bg-cover bg-center"
                                 style={{ backgroundImage: "url('/images/about-us.jpg')" }}
@@ -25,11 +25,11 @@ export const AboutUs = () => {
 
                     {/* Text Side */}
                     <div className="w-full lg:w-1/2 text-center lg:text-left">
-                        <span className="text-primary font-bold tracking-wider uppercase text-sm">Our Story</span>
-                        <h2 className="text-4xl md:text-5xl font-bold font-heading mt-2 mb-6 text-black">
+                        <span className="text-primary font-bold tracking-wider uppercase text-xs sm:text-sm">Our Story</span>
+                        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold font-heading mt-2 mb-6 text-black">
                             More Than Just <span className="text-primary text-gradient">Food</span>
                         </h2>
-                        <p className="text-gray-600 text-lg mb-6 leading-relaxed">
+                        <p className="text-gray-600 text-base sm:text-lg mb-6 leading-relaxed">
                             At Asif&apos;s Melting Pot, we believe in the power of good food to bring people together.
                             Our journey started in a small kitchen with a big dream: to serve authentic, 100% Halal comfort food that doesn't compromise on flavor.
                         </p>

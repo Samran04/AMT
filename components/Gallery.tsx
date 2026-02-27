@@ -9,8 +9,8 @@ export const Gallery = () => {
     return (
         <section className="py-20 bg-transparent">
             <div className="container mx-auto px-4 text-center mb-12">
-                <h2 className="text-4xl font-bold font-heading mb-4 text-black">Follow Us <span className="text-primary">@AsifsMeltingPot</span></h2>
-                <p className="text-gray-600 mb-8">Share your moments with us! Tag us to be featured.</p>
+                <h2 className="text-3xl sm:text-4xl font-bold font-heading mb-4 text-black">Follow Us <span className="text-primary">@AsifsMeltingPot</span></h2>
+                <p className="text-gray-600 mb-8 text-sm sm:text-base">Share your moments with us! Tag us to be featured.</p>
                 <button className="inline-flex items-center gap-2 px-6 py-2 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-full font-bold shadow-lg hover:shadow-xl transition-transform hover:-translate-y-1">
                     <Instagram size={20} />
                     Follow on Instagram

@@ -3,7 +3,12 @@
 import { motion } from "framer-motion";
 import { ArrowRight, UtensilsCrossed, MapPin } from "lucide-react";
 
-export const Hero = () => {
+interface HeroProps {
+    title?: string;
+    subtext?: string;
+}
+
+export const Hero = ({ title, subtext }: HeroProps) => {
     return (
         <section id="hero" className="relative h-screen w-full overflow-hidden flex items-center justify-center text-center">
             {/* Background YouTube Video */}
@@ -35,18 +40,18 @@ export const Hero = () => {
                     transition={{ duration: 0.6, delay: 0.2 }}
                     className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold font-heading text-white leading-tight mb-6 drop-shadow-lg px-4"
                 >
-                    Halal Comfort Food <br />
-                    <span className="text-primary italic">Indo-Mediterranean Bowls</span>
+                    {title ? title.split('\n').map((line, i) => <span key={i}>{line}<br /></span>) : (
+                        <>Halal Comfort Food <br /><span className="text-primary italic">Indo-Mediterranean Bowls</span></>
+                    )}
                 </motion.h1>
 
                 <motion.p
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6, delay: 0.4 }}
-                    className="text-base sm:text-lg md:text-xl text-gray-100 max-w-2xl mb-10 leading-relaxed drop-shadow-md px-4"
+                    className="text-base sm:text-lg md:text-xl text-gray-100 max-w-2xl mb-10 leading-relaxed drop-shadow-md px-4 whitespace-pre-line"
                 >
-                    Experience the fusion of bold spices and fresh ingredients.
-                    From sizzling grills to hearty bowls, we bring you the taste of home.
+                    {subtext || "Experience the fusion of bold spices and fresh ingredients.\nFrom sizzling grills to hearty bowls, we bring you the taste of home."}
                 </motion.p>
 
                 <motion.div

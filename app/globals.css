@@ -1,24 +1,125 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
+@custom-variant dark (&:is(.dark *));
+
+/* =====================================================
+   BRAND THEME TOKENS
+   ===================================================== */
 @theme {
   --font-sans: var(--font-inter);
   --font-heading: var(--font-poppins);
 
-  /* New Palette - Light Theme */
-  --color-primary: #FACC15;
-  --color-primary-hover: #EAB308;
+  /* Brand Colors */
+  --color-brand-yellow: #FACC15;
+  --color-brand-yellow-dark: #EAB308;
+  --color-brand-amber: #CA8A04;
 
-  /* Use gradient on body instead of solid bg */
+  /* Surface Colors */
   --color-surface: #FFFFFF;
-  --color-surface-highlight: #F5F5F4;
+  --color-surface-muted: #F5F5F4;
 
-  --color-text: #1C1917;
-  /* Dark Stone */
+  /* Text Colors */
+  --color-text-base: #1C1917;
   --color-text-muted: #57534E;
-  /* Med Stone */
 }
 
-/* Custom Utilities */
+/* =====================================================
+   TAILWIND INLINE THEME — maps CSS vars to utilities
+   ===================================================== */
+@theme inline {
+  /* Map Shadcn vars to Tailwind utility classes */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* =====================================================
+   ROOT CSS VARIABLES (Shadcn design tokens)
+   --primary is locked to the brand yellow
+   ===================================================== */
+:root {
+  --radius: 0.625rem;
+
+  /* Brand primary — ALWAYS yellow */
+  --primary: #FACC15;
+  --primary-foreground: #000000;
+
+  /* Backgrounds — transparent so body gradient shows through */
+  --background: transparent;
+  --foreground: #1C1917;
+
+  /* Card */
+  --card: #ffffff;
+  --card-foreground: #1C1917;
+
+  /* Popover */
+  --popover: #ffffff;
+  --popover-foreground: #1C1917;
+
+  /* Secondary */
+  --secondary: #F5F5F4;
+  --secondary-foreground: #1C1917;
+
+  /* Muted */
+  --muted: #F5F5F4;
+  --muted-foreground: #57534E;
+
+  /* Accent */
+  --accent: #FEF9C3;
+  --accent-foreground: #78350F;
+
+  /* Destructive */
+  --destructive: oklch(0.577 0.245 27.325);
+
+  /* Forms */
+  --border: #E5E7EB;
+  --input: #E5E7EB;
+  --ring: #FACC15;
+}
+
+/* =====================================================
+   BODY — gradient background
+   ===================================================== */
+body {
+  background: linear-gradient(135deg, #F9FAFB 0%, #E7E5E4 60%, #D6D3D1 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+}
+
+/* =====================================================
+   CUSTOM UTILITIES
+   ===================================================== */
 @layer utilities {
   .text-gradient {
     background-clip: text;
@@ -32,23 +133,32 @@
     backdrop-filter: blur(12px);
     border: 1px solid rgba(255, 255, 255, 0.4);
   }
+
+  .animate-marquee {
+    animation: marquee 30s linear infinite;
+  }
+
+  .animate-marquee:hover {
+    animation-play-state: paused;
+  }
 }
 
-body {
-  /* Light greyish gradient to brown */
-  background: linear-gradient(135deg, #F9FAFB 0%, #E7E5E4 60%, #D6D3D1 100%);
-  background-attachment: fixed;
-  /* Optional: keeps gradient fixed while scrolling */
-  min-height: 100vh;
-  color: var(--color-text);
-  font-family: var(--font-sans);
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-heading);
+
+/* =====================================================
+   SHADCN BASE LAYER RESET
+   ===================================================== */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
 }

@@ -1,0 +1,82 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// Editable home page general content
+model HomePageContext {
+  id          Int      @id @default(1)
+  heroTitle   String
+  heroSubtext String
+  aboutText   String   @db.Text
+  updatedAt   DateTime @updatedAt
+}
+
+// Menu items grouped by category
+model MenuItem {
+  id        Int      @id @default(autoincrement())
+  category  String   // "Chicken" | "Beef" | "Fish" | "Salad" | "Sides" | "Drinks" | "Specials"
+  name      String
+  price     String
+  desc      String   @db.Text
+  image     String
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Chef's curated special dishes (scrolling card section)
+model ChefSpecial {
+  id    Int    @id @default(autoincrement())
+  name  String
+  image String
+  desc  String
+  order Int    @default(0)
+}
+
+// Current events (Happening Now section)
+model Event {
+  id       Int    @id @default(autoincrement())
+  title    String
+  badge    String          // e.g. "Every Friday", "Limited Time"
+  desc     String @db.Text
+  icon     String @default("calendar") // "calendar" | "music"
+  ctaLabel String @default("Reserve Table")
+  order    Int    @default(0)
+}
+
+// Signature dishes shown in the hero grid
+model SignatureDish {
+  id          Int     @id @default(autoincrement())
+  name        String
+  price       String
+  description String  @db.Text
+  image       String
+  isBestSeller Boolean @default(false)
+  order       Int     @default(0)
+}
+
+// User-submitted testimonials with admin moderation
+model Testimonial {
+  id        Int      @id @default(autoincrement())
+  name      String
+  text      String   @db.Text
+  rating    Int      @default(5)
+  status    String   @default("pending") // "pending" | "approved"
+  createdAt DateTime @default(now())
+}
+
+// Admin user with hashed password
+model AdminUser {
+  id       Int    @id @default(autoincrement())
+  username String @unique
+  email    String @unique
+  password String // bcrypt hashed
+}

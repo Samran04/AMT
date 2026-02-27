@@ -10,13 +10,13 @@ export const BlogPreview = () => {
         <section className="py-20 bg-transparent">
             <div className="container mx-auto px-4">
                 <div className="text-center mb-12">
-                    <span className="text-primary font-bold tracking-wider uppercase text-sm">Our Blog</span>
-                    <h2 className="text-4xl font-bold font-heading mt-2 text-black">
+                    <span className="text-primary font-bold tracking-wider uppercase text-xs sm:text-sm">Our Blog</span>
+                    <h2 className="text-3xl sm:text-4xl font-bold font-heading mt-2 text-black">
                         Stories from the <span className="text-primary text-gradient">Kitchen</span>
                     </h2>
                 </div>
 
-                <div className="grid md:grid-cols-3 gap-8">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8">
                     {blogPosts.map((post, idx) => (
                         <motion.div
                             key={post.id}

@@ -3,9 +3,17 @@
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 
-import { blogPosts } from "@/lib/data";
+type BlogPost = {
+    id: number;
+    title: string;
+    excerpt: string;
+    date: string;
+    image: string;
+    createdAt?: Date;
+    updatedAt?: Date;
+};
 
-export const BlogPreview = () => {
+export const BlogPreview = ({ blogs }: { blogs: BlogPost[] }) => {
     return (
         <section className="py-20 bg-transparent">
             <div className="container mx-auto px-4">
@@ -17,7 +25,7 @@ export const BlogPreview = () => {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8">
-                    {blogPosts.map((post, idx) => (
+                    {blogs.map((post, idx) => (
                         <motion.div
                             key={post.id}
                             initial={{ opacity: 0, y: 20 }}

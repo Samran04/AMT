@@ -185,6 +185,39 @@ export async function deleteSignatureDish(formData: FormData) {
     revalidateAll();
 }
 
+// ─── Blog Posts ─────────────────────────────────────────────────────
+export async function createBlogPost(formData: FormData) {
+    await prisma.blogPost.create({
+        data: {
+            title: formData.get("title") as string,
+            excerpt: formData.get("excerpt") as string,
+            date: formData.get("date") as string,
+            image: formData.get("image") as string,
+        },
+    });
+    revalidateAll();
+}
+
+export async function updateBlogPost(formData: FormData) {
+    const id = parseInt(formData.get("id") as string);
+    await prisma.blogPost.update({
+        where: { id },
+        data: {
+            title: formData.get("title") as string,
+            excerpt: formData.get("excerpt") as string,
+            date: formData.get("date") as string,
+            image: formData.get("image") as string,
+        },
+    });
+    revalidateAll();
+}
+
+export async function deleteBlogPost(formData: FormData) {
+    const id = parseInt(formData.get("id") as string);
+    await prisma.blogPost.delete({ where: { id } });
+    revalidateAll();
+}
+
 // ─── Auth ───────────────────────────────────────────────────────────
 export async function adminSignOut() {
     await nextAuthSignOut({ redirectTo: "/login" });

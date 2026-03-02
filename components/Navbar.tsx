@@ -47,10 +47,11 @@ export const Navbar = () => {
 
     const navLinks = [
         { name: "Home", href: "/" },
-        { name: "Menu", href: "#menu" },
-        { name: "Our Story", href: "#about" },
-        { name: "Catering", href: "#catering" },
-        { name: "Contact", href: "#contact" },
+        { name: "Menu", href: "/menu" },
+        { name: "Our Story", href: "/about" },
+        { name: "Private Events", href: "/events" },
+        { name: "Reservations", href: "/reservations" },
+        { name: "Contact", href: "/contact" },
     ];
 
     return (
@@ -68,7 +69,7 @@ export const Navbar = () => {
                 <Link href="/" className="flex items-center gap-2">
                     <div className="relative w-48 h-12 sm:w-64 sm:h-16 md:w-80 md:h-20">
                         <img
-                            src={isOverHero ? "/logo-1.svg" : "/logo.svg"}
+                            src={isOverHero && !isScrolled ? "/logo-1.svg" : "/logo.svg"}
                             alt="Asif's Melting Pot"
                             className="w-full h-full object-contain object-left"
                         />
@@ -83,7 +84,7 @@ export const Navbar = () => {
                             href={link.href}
                             className={classNames(
                                 "text-sm font-medium transition-colors",
-                                isOverHero ? "text-white/90 hover:text-white" : "text-black hover:text-black"
+                                isOverHero && !isScrolled ? "text-white/90 hover:text-white" : "text-black hover:text-black"
                             )}
                         >
                             {link.name}
@@ -114,10 +115,7 @@ export const Navbar = () => {
                         <Link
                             key={link.name}
                             href={link.href}
-                            className={classNames(
-                                "font-medium block py-2",
-                                isOverHero ? "text-white/90 hover:text-white" : "text-black hover:text-black"
-                            )}
+                            className="font-medium block py-2 text-black hover:text-black"
                             onClick={() => setIsMobileMenuOpen(false)}
                         >
                             {link.name}

@@ -1,9 +1,7 @@
-import { prisma } from "@/lib/prisma";
 import MenuPreviewClient from "./MenuPreviewClient";
+import { MenuItem } from "@prisma/client";
 
-export const MenuPreview = async () => {
-    const menuItems = await prisma.menuItem.findMany({ orderBy: { order: "asc" } });
-
+export const MenuPreview = ({ menuItems }: { menuItems: MenuItem[] }) => {
     // Get unique categories and group items
     const categories = [...new Set(menuItems.map((i) => i.category))];
     const grouped = categories.reduce((acc, cat) => {

@@ -3,7 +3,11 @@
 import Image from "next/image";
 import { CheckCircle } from "lucide-react";
 
-export const AboutUs = () => {
+interface AboutUsProps {
+    aboutText?: string;
+}
+
+export const AboutUs = ({ aboutText }: AboutUsProps) => {
     return (
         <section id="about" className="py-20 bg-transparent overflow-hidden">
             <div className="container mx-auto px-4">
@@ -29,13 +33,21 @@ export const AboutUs = () => {
                         <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold font-heading mt-2 mb-6 text-black">
                             More Than Just <span className="text-primary text-gradient">Food</span>
                         </h2>
-                        <p className="text-gray-600 text-base sm:text-lg mb-6 leading-relaxed">
-                            At Asif&apos;s Melting Pot, we believe in the power of good food to bring people together.
-                            Our journey started in a small kitchen with a big dream: to serve authentic, 100% Halal comfort food that doesn't compromise on flavor.
-                        </p>
-                        <p className="text-gray-600 mb-8">
-                            Every bowl is crafted with passion, using locally sourced ingredients and traditional spices passed down through generations.
-                        </p>
+                        {aboutText ? (
+                            <div className="text-gray-600 text-base sm:text-lg mb-8 leading-relaxed whitespace-pre-line">
+                                {aboutText}
+                            </div>
+                        ) : (
+                            <>
+                                <p className="text-gray-600 text-base sm:text-lg mb-6 leading-relaxed">
+                                    At Asif&apos;s Melting Pot, we believe in the power of good food to bring people together.
+                                    Our journey started in a small kitchen with a big dream: to serve authentic, 100% Halal comfort food that doesn't compromise on flavor.
+                                </p>
+                                <p className="text-gray-600 mb-8">
+                                    Every bowl is crafted with passion, using locally sourced ingredients and traditional spices passed down through generations.
+                                </p>
+                            </>
+                        )}
 
                         <div className="space-y-4 mb-8">
                             <div className="flex items-center justify-center lg:justify-start gap-3">

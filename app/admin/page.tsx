@@ -6,6 +6,7 @@ import {
     createEvent, updateEvent, deleteEvent,
     approveTestimonial, deleteTestimonial, adminSignOut,
     createSignatureDish, updateSignatureDish, deleteSignatureDish,
+    createBlogPost, updateBlogPost, deleteBlogPost,
 } from "./actions";
 
 const MENU_CATEGORIES = ["Chicken", "Beef", "Fish", "Salad", "Sides", "Drinks", "Specials"];
@@ -19,7 +20,7 @@ export default async function AdminPanel({
     const activeTab = params.tab || "menu";
     const activeCategory = params.category || "Chicken";
 
-    const [content, menuItems, chefSpecials, events, pendingTestimonials, approvedTestimonials, signatureDishes] = await Promise.all([
+    const [content, menuItems, chefSpecials, events, pendingTestimonials, approvedTestimonials, signatureDishes, blogPosts] = await Promise.all([
         prisma.homePageContext.findUnique({ where: { id: 1 } }),
         prisma.menuItem.findMany({ where: { category: activeCategory }, orderBy: { order: "asc" } }),
         prisma.chefSpecial.findMany({ orderBy: { order: "asc" } }),
@@ -27,6 +28,7 @@ export default async function AdminPanel({
         prisma.testimonial.findMany({ where: { status: "pending" }, orderBy: { createdAt: "desc" } }),
         prisma.testimonial.findMany({ where: { status: "approved" }, orderBy: { createdAt: "desc" } }),
         prisma.signatureDish.findMany({ orderBy: { order: "asc" } }),
+        prisma.blogPost.findMany({ orderBy: { createdAt: "desc" } }),
     ]);
 
     return (
@@ -65,6 +67,7 @@ export default async function AdminPanel({
                             { id: "signature", label: "⭐ Signature Dishes" },
                             { id: "chefs", label: "👨‍🍳 Chef Specials" },
                             { id: "events", label: "📅 Events" },
+                            { id: "blogs", label: "📝 Blog Posts" },
                             { id: "testimonials", label: `❤️ Reviews ${pendingTestimonials.length > 0 ? `(${pendingTestimonials.length})` : ""}` },
                             { id: "general", label: "⚙️ General" },
                         ].map((tab) => (
@@ -489,6 +492,70 @@ export default async function AdminPanel({
                                 Save Changes
                             </button>
                         </form>
+                    </div>
+                )}
+
+                {/* ── BLOG POSTS TAB ── */}
+                {activeTab === "blogs" && (
+                    <div className="space-y-8">
+                        {/* Add Form */}
+                        <div className="bg-white/5 border border-white/10 rounded-xl p-6">
+                            <h2 className="text-lg font-semibold mb-4 text-yellow-400">+ Add Blog Post</h2>
+                            <form action={createBlogPost} className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <input name="title" placeholder="Blog Title" required
+                                    className="bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-white placeholder:text-gray-500 focus:outline-none focus:border-yellow-400" />
+                                <input name="date" placeholder="Date (e.g. Feb 10, 2026)" required
+                                    className="bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-white placeholder:text-gray-500 focus:outline-none focus:border-yellow-400" />
+                                <textarea name="excerpt" placeholder="Excerpt / Intro text" rows={2} required
+                                    className="bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-white placeholder:text-gray-500 focus:outline-none focus:border-yellow-400 md:col-span-2" />
+                                <input name="image" placeholder="Image URL" required
+                                    className="bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-white placeholder:text-gray-500 focus:outline-none focus:border-yellow-400 md:col-span-2" />
+                                <button type="submit"
+                                    className="bg-yellow-400 hover:bg-yellow-300 text-black font-semibold px-6 py-2.5 rounded-lg transition-colors w-fit">
+                                    Add Blog Post
+                                </button>
+                            </form>
+                        </div>
+
+                        {/* Existing Posts */}
+                        <div className="space-y-3">
+                            {blogPosts.map((post) => (
+                                <div key={post.id} className="bg-white/5 border border-white/10 rounded-xl p-5">
+                                    <div className="flex gap-4 items-start">
+                                        <img src={post.image} alt={post.title}
+                                            className="w-20 h-20 rounded-lg object-cover flex-shrink-0" />
+                                        <div className="flex-1 min-w-0">
+                                            <form action={updateBlogPost} className="grid grid-cols-1 gap-3">
+                                                <input type="hidden" name="id" value={post.id} />
+                                                <div className="grid grid-cols-2 gap-2">
+                                                    <input name="title" defaultValue={post.title} required
+                                                        className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-yellow-400" />
+                                                    <input name="date" defaultValue={post.date} required
+                                                        className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-yellow-400" />
+                                                </div>
+                                                <textarea name="excerpt" defaultValue={post.excerpt} rows={2}
+                                                    className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-yellow-400" />
+                                                <input name="image" defaultValue={post.image}
+                                                    className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-yellow-400" />
+                                                <div className="flex gap-2">
+                                                    <button type="submit"
+                                                        className="bg-yellow-400 hover:bg-yellow-300 text-black text-sm font-semibold px-4 py-2 rounded-lg transition-colors">
+                                                        Save
+                                                    </button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                        <form action={deleteBlogPost}>
+                                            <input type="hidden" name="id" value={post.id} />
+                                            <button type="submit"
+                                                className="text-red-400 hover:text-red-300 text-sm px-3 py-2 rounded-lg hover:bg-red-400/10 transition-colors">
+                                                Delete
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
                     </div>
                 )}
             </main>

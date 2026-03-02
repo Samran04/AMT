@@ -1,8 +1,7 @@
-import { prisma } from "@/lib/prisma";
 import { Plus } from "lucide-react";
 import FoodAttractionsClient from "./FoodAttractionsClient";
+import { SignatureDish } from "@prisma/client";
 
-export async function FoodAttractions() {
-    const dishes = await prisma.signatureDish.findMany({ orderBy: { order: "asc" } });
+export function FoodAttractions({ dishes }: { dishes: SignatureDish[] }) {
     return <FoodAttractionsClient dishes={dishes} />;
 }

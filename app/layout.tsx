@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Poppins } from "next/font/google";
+import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({
@@ -8,10 +8,9 @@ const inter = Inter({
   display: "swap",
 });
 
-const poppins = Poppins({
-  weight: ["400", "500", "600", "700"],
+const playfair = Playfair_Display({
   subsets: ["latin"],
-  variable: "--font-poppins",
+  variable: "--font-playfair",
   display: "swap",
 });
 
@@ -28,7 +27,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${inter.variable} ${poppins.variable} antialiased bg-gray-50 text-gray-900`}
+        className={`${inter.variable} ${playfair.variable} antialiased bg-gray-50 text-gray-900`}
       >
         {children}
       </body>

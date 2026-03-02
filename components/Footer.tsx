@@ -50,11 +50,11 @@ export const Footer = () => {
                     <div>
                         <h4 className="text-xl font-bold font-heading mb-6">Quick Links</h4>
                         <ul className="space-y-4 text-gray-300">
-                            <li><Link href="#" className="hover:text-primary transition-colors">Order Online</Link></li>
-                            <li><Link href="#" className="hover:text-primary transition-colors">Our Menu</Link></li>
-                            <li><Link href="#" className="hover:text-primary transition-colors">Catering</Link></li>
-                            <li><Link href="#" className="hover:text-primary transition-colors">About Us</Link></li>
-                            <li><Link href="#" className="hover:text-primary transition-colors">Blog</Link></li>
+                            <li><Link href="/menu" className="hover:text-primary transition-colors">Our Menu</Link></li>
+                            <li><Link href="/events" className="hover:text-primary transition-colors">Private Events</Link></li>
+                            <li><Link href="/reservations" className="hover:text-primary transition-colors">Reservations</Link></li>
+                            <li><Link href="/about" className="hover:text-primary transition-colors">Our Story</Link></li>
+                            <li><Link href="/contact" className="hover:text-primary transition-colors">Contact Us</Link></li>
                         </ul>
                     </div>
 
